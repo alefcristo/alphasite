@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Digital - Soluções e Serviços</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Configurações Gerais */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+            color: #1f2937;
+            padding-bottom: 90px; /* Espaço para o menu mobile mais alto */
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding-bottom: 0;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Classes de Design Específicas */
+        .app-card {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+
+        .app-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Estilos de Botão Personalizados */
+        .btn-whatsapp-dark-green {
+            background-color: #075e54; /* Verde escuro do WhatsApp */
+            color: white;
+            font-weight: 700;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-whatsapp-dark-green:hover {
+            background-color: #128C7E;
+            transform: scale(1.02);
+        }
+
+        .btn-whatsapp-white {
+            background-color: white;
+            color: #1f2937;
+            font-weight: 700;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-whatsapp-white:hover {
+            background-color: #f3f4f6;
+            transform: scale(1.02);
+        }
+
+        .btn-whatsapp-standard {
+            background-color: #25D366;
+            color: white;
+            font-weight: 700;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.2);
+        }
+
+        .btn-whatsapp-standard:hover {
+            background-color: #128C7E;
+            transform: scale(1.02);
+        }
+
+        /* Formatos de Imagem */
+        .img-circle {
+            border-radius: 50%;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+        }
+
+        .img-rounded-square {
+            border-radius: 16px;
+            object-fit: cover;
+            aspect-ratio: 1 / 1;
+        }
+        
+        /* ZOOM NAS IMAGENS */
+        .img-container-zoom {
+            overflow: hidden;
+            border-radius: 16px;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .img-zoom-1 {
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.2);
+            width: 100%;
+            height: 100%;
+        }
+        
+        .img-zoom-2 {
+            object-fit: cover;
+            object-position: center;
+            transform: scale(1.3);
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Ajuste de Scroll */
+        section {
+            scroll-margin-top: 100px;
+        }
+
+        /* Menu Mobile Estilo App */
+        .mobile-nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .mobile-nav-link:hover, .mobile-nav-link.active {
+            color: #1f2937;
+        }
+        .mobile-nav-link i {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+        }
+        .mobile-whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            border: 4px solid white;
+            box-shadow: 0 -4px 10px rgba(0,0,0,0.05);
+            margin-top: -1.5rem;
+        }
+
+        /* Estilo do Rodapé Escuro */
+        .footer-link {
+            color: #9ca3af;
+            transition: color 0.3s;
+        }
+        .footer-link:hover {
+            color: white;
+        }
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            background-color: #374151;
+            color: #d1d5db;
+            transition: all 0.3s;
+        }
+        .social-icon:hover {
+            background-color: #4b5563;
+            color: white;
+        }
+        .footer-highlight {
+            color: #fcd34d;
+            font-weight: 700;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- HEADER FIXO -->
+    <header class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <img src="https://i.imgur.com/m91357xl.png" alt="Alpha Digital" class="h-12 w-12 img-circle border border-gray-200">
+                <div>
+                    <h1 class="text-xl font-extrabold text-gray-900 leading-tight">Alpha Digital</h1>
+                    <p class="text-[10px] uppercase tracking-wide text-gray-500 font-semibold">Serviços que aproximam você do que precisa</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex gap-6 text-sm font-semibold text-gray-600">
+                <a href="#criativo" class="hover:text-black transition">Criativo</a>
+                <a href="#express" class="hover:text-black transition">Express</a>
+                <a href="#protege" class="hover:text-black transition">Protege</a>
+                <a href="#empresas" class="hover:text-black transition">Empresas</a>
+                <a href="#capacitacao" class="hover:text-black transition">Capacitação</a>
+                <a href="#sobre" class="hover:text-black transition">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="max-w-5xl mx-auto px-4 pt-28 space-y-16 pb-10">
+
+        <!-- BLOCO 1: ALPHA CRIATIVO -->
+        <section id="criativo">
+            <div class="app-card p-6 md:p-10">
+                <div>
+                    <h2 class="text-3xl font-black mb-2 text-gray-900">Alpha Criativo</h2>
+                    <p class="text-gray-500 mb-6">Festas, personalização e memórias.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-2"><i class="fas fa-birthday-cake text-pink-500"></i> Festas</h3>
+                            <ul class="text-sm text-gray-600 list-disc list-inside">
+                                <li>Convites</li>
+                                <li>Lembrancinhas</li>
+                                <li>Topos de Bolos</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-2"><i class="fas fa-camera text-blue-500"></i> Fotografia</h3>
+                            <ul class="text-sm text-gray-600 list-disc list-inside">
+                                <li>Fotos com Imã</li>
+                                <li>Impressões de fotos</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-2"><i class="fas fa-tags text-yellow-500"></i> Personalizados</h3>
+                            <ul class="text-sm text-gray-600 list-disc list-inside">
+                                <li>Adesivos e Tags</li>
+                                <li>Papelaria Personalizada</li>
+                            </ul>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-xl border border-gray-100">
+                            <h3 class="font-bold text-gray-900 flex items-center gap-2 mb-2"><i class="fas fa-print text-purple-500"></i> Impressão Especial</h3>
+                            <p class="text-xs text-gray-500 mb-1">Por tipo de folha:</p>
+                            <ul class="text-sm text-gray-600 list-disc list-inside">
+                                <li>Adesiva, Fotográfica</li>
+                                <li>Kraft, Papel Cartão</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Imagens Ilustrativas no Final -->
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="img-container-zoom h-40 md:h-56 shadow-md">
+                            <img src="https://i.imgur.com/5dyOIY4l.jpg" alt="Exemplo Criativo 1" class="img-zoom-1">
+                        </div>
+                        <div class="img-container-zoom h-40 md:h-56 shadow-md">
+                            <img src="https://i.imgur.com/bsFNZ5Yl.jpg" alt="Exemplo Criativo 2" class="img-zoom-2">
+                        </div>
+                    </div>
+
+                    <a href="https://wa.me/5575988194143?text=Olá,%20preciso%20dos%20serviços%20da%20Alpha%20Criativo!" target="_blank" class="btn-whatsapp-dark-green py-4 w-full md:w-auto px-8">
+                        <i class="fab fa-whatsapp text-xl mr-2"></i> Solicitar Criativo
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCO 2: ALPHA EXPRESS -->
+        <section id="express" class="app-card p-6 md:p-10">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-black mt-3 text-gray-900">Alpha Express</h2>
+                <p class="text-gray-500">Impressões e Serviços Ágeis</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                    <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4"><i class="fas fa-folder-open"></i></div>
+                    <h3 class="font-bold text-lg mb-3">Documentação e Certidões</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• 2ª via de CPF e Título</li>
+                        <li>• Antecedente criminal</li>
+                        <li>• Boletim de Ocorrência</li>
+                        <li>• Carteira de Trabalho Digital</li>
+                        <li>• Certidões negativas</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                    <div class="w-10 h-10 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4"><i class="fas fa-graduation-cap"></i></div>
+                    <h3 class="font-bold text-lg mb-3">Educação e Carreira</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Conserto de currículo</li>
+                        <li>• Elaboração de Currículo</li>
+                        <li>• Pesquisa escolar</li>
+                        <li>• Trabalhos para Faculdade</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                    <div class="w-10 h-10 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center mb-4"><i class="fas fa-money-bill-wave"></i></div>
+                    <h3 class="font-bold text-lg mb-3">Financeiro e Contas</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• 2ª via de boletos</li>
+                        <li>• Declaração de Imposto de Renda</li>
+                        <li>• Emissão boleto INSS</li>
+                        <li>• Emissão boleto DAS MEI</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                    <div class="w-10 h-10 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-4"><i class="fas fa-balance-scale"></i></div>
+                    <h3 class="font-bold text-lg mb-3">Jurídico e Contratos</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Contrato de aluguel</li>
+                        <li>• Contrato de compra e venda</li>
+                        <li>• Procuração</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                    <div class="w-10 h-10 bg-gray-200 text-gray-700 rounded-full flex items-center justify-center mb-4"><i class="fas fa-print"></i></div>
+                    <h3 class="font-bold text-lg mb-3">Escritório e Impressão</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Cópia de documentos (Xerox)</li>
+                        <li>• Digitalização para PDF</li>
+                        <li>• Envio de e-mail</li>
+                        <li>• Plastificação</li>
+                    </ul>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                    <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center mb-4"><i class="fas fa-mobile-alt"></i></div>
+                    <h3 class="font-bold text-lg mb-3">Tech & Veículos</h3>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Músicas para pendrive</li>
+                        <li>• Suporte em Apps</li>
+                        <li>• Boletos Detran (IPVA/Lic.)</li>
+                        <li>• Emissão do CRLV</li>
+                    </ul>
+                </div>
+            </div>
+
+            <a href="https://wa.me/5575988194143?text=Olá,%20preciso%20dos%20serviços%20da%20Alpha%20Express!" target="_blank" class="btn-whatsapp-dark-green py-4 w-full mt-8">
+                <i class="fab fa-whatsapp text-xl mr-2"></i> Solicitar Express
+            </a>
+        </section>
+
+        <!-- BLOCO 3: ALPHA PROTEGE -->
+        <section id="protege" class="bg-gray-900 rounded-3xl p-8 md:p-12 text-white shadow-2xl">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-black text-white">Alpha Protege</h2>
+                <p class="text-gray-400 mt-2">Proteção Premium para seu Celular</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+                <div class="bg-gray-800/50 p-6 rounded-3xl border border-gray-700 flex flex-col items-center text-center">
+                    <div class="relative mb-6">
+                        <img src="https://i.imgur.com/Pn6gH8il.jpg" alt="Película Clear" class="w-48 h-48 img-circle border-4 border-blue-500/30 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">✨ Película Clear</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-4">Transparente • HD</p>
+                    <div class="text-3xl font-bold text-white mb-6">R$ 30,00</div>
+                    <ul class="text-gray-300 text-sm space-y-2 w-full text-left pl-4">
+                        <li><i class="fas fa-check text-blue-400 mr-2"></i>Alta transparência</li>
+                        <li><i class="fas fa-check text-blue-400 mr-2"></i>Anti-óleo e Hidrofóbico</li>
+                        <li><i class="fas fa-check text-blue-400 mr-2"></i>Regeneração de riscos</li>
+                        <li><i class="fas fa-check text-blue-400 mr-2"></i>Resistente a impactos</li>
+                    </ul>
+                </div>
+
+                <div class="bg-gray-800/50 p-6 rounded-3xl border border-gray-700 flex flex-col items-center text-center">
+                    <div class="relative mb-6">
+                        <img src="https://i.imgur.com/gcSZeSQ.jpeg" alt="Película Privacidade" class="w-48 h-48 img-circle border-4 border-purple-500/30 shadow-[0_0_20px_rgba(168,85,247,0.3)]">
+                    </div>
+                    <h3 class="text-xl font-bold mb-1">🔒 Película Privacidade</h3>
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-4">Fosca • Privativa</p>
+                    <div class="text-3xl font-bold text-white mb-6">R$ 35,00</div>
+                    <ul class="text-gray-300 text-sm space-y-2 w-full text-left pl-4">
+                        <li><i class="fas fa-check text-purple-400 mr-2"></i>Superfície fosca suave</li>
+                        <li><i class="fas fa-check text-purple-400 mr-2"></i>Ângulo de privacidade 30º</li>
+                        <li><i class="fas fa-check text-purple-400 mr-2"></i>Não marca digitais</li>
+                        <li><i class="fas fa-check text-purple-400 mr-2"></i>Resistente a impactos</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-10 bg-gray-800 rounded-xl p-4 grid grid-cols-2 md:grid-cols-4 gap-4 text-center text-xs text-gray-400">
+                <div><i class="fas fa-clock mb-1 block text-lg text-white"></i>Aplicação na hora</div>
+                <div><i class="fas fa-mobile mb-1 block text-lg text-white"></i>+20 mil modelos</div>
+                <div><i class="fas fa-layer-group mb-1 block text-lg text-white"></i>Material TPU</div>
+                <div><i class="fas fa-cut mb-1 block text-lg text-white"></i>Corte sob medida</div>
+            </div>
+
+            <a href="https://wa.me/5575988194143?text=Olá,%20preciso%20dos%20serviços%20da%20Alpha%20Protege!" target="_blank" class="btn-whatsapp-white block mt-8 w-full py-4">
+                <i class="fab fa-whatsapp text-xl mr-2"></i> Saber Mais Película
+            </a>
+        </section>
+
+        <!-- BLOCO 4: ALPHA EMPRESAS -->
+        <section id="empresas" class="app-card p-8 md:p-12 border-l-8 border-black">
+            <div class="flex flex-col items-center md:flex-row gap-6 mb-8">
+                <img src="https://i.imgur.com/p4BDjCFl.png" alt="Alpha Empresas" class="w-24 h-24 img-circle border border-gray-200">
+                <div class="text-center md:text-left">
+                    <h2 class="text-3xl font-black text-gray-900">Alpha para Empresas</h2>
+                    <p class="text-gray-500">Soluções corporativas e identidade visual</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="space-y-3">
+                    <h4 class="font-bold text-lg border-b-2 border-gray-100 pb-2">📦 Embalagens</h4>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Adesivos para embalagens (Tradicionais ou Vinil)</li>
+                        <li>• Cartão de agradecimento</li>
+                        <li>• Tags e Logos</li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-bold text-lg border-b-2 border-gray-100 pb-2">📢 Marketing</h4>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Blocos de recibo</li>
+                        <li>• Cartão de visita</li>
+                        <li>• Cartão fidelidade</li>
+                    </ul>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="font-bold text-lg border-b-2 border-gray-100 pb-2">🏪 Ponto de Venda</h4>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Cartão e Placa Pix</li>
+                        <li>• Display acrílico</li>
+                        <li>• Fichas de bebidas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 mb-8">
+                <img src="https://i.imgur.com/qTyoACbl.jpg" alt="Serviço 1" class="w-full h-40 md:h-56 img-rounded-square shadow-md">
+                <img src="https://i.imgur.com/RyJRuCNl.jpg" alt="Serviço 2" class="w-full h-40 md:h-56 img-rounded-square shadow-md">
+            </div>
+
+            <a href="https://wa.me/5575988194143?text=Olá,%20preciso%20dos%20serviços%20da%20Alpha%20Empresas!" target="_blank" class="btn-whatsapp-dark-green bg-gray-900 hover:bg-black text-white py-4 w-full">
+                <i class="fab fa-whatsapp text-xl mr-2"></i> Orçamento Empresarial
+            </a>
+        </section>
+
+        <!-- BLOCO 5: CAPACITAÇÃO -->
+        <section id="capacitacao" class="app-card p-8 md:p-12 overflow-hidden relative">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-bl-full opacity-50"></div>
+            
+            <div class="relative z-10">
+                <span class="text-green-600 font-bold text-xs uppercase tracking-widest">Educação Empreendedora</span>
+                <h2 class="text-3xl font-black mt-2 mb-4 leading-tight">Capacitação em Personalizados para Iniciantes</h2>
+                <p class="text-gray-600 mb-8 max-w-2xl">
+                    Desenvolvida por Alef, um treinamento intensivo que combina prática imediata com visão estratégica. Aprenda a iniciar e expandir seu negócio com confiança.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                    <div class="space-y-4">
+                        <div class="bg-gray-50 p-4 rounded-xl border-l-4 border-green-500">
+                            <h4 class="font-bold">Módulos Práticos</h4>
+                            <ul class="text-sm text-gray-600 mt-2 space-y-1">
+                                <li>1. Silhouette e Ferramentas Básicas</li>
+                                <li>2. Toppers & Lembrancinhas Lucrativas</li>
+                                <li>3. Criação de Artes Profissionais</li>
+                                <li>4. Materiais para Iniciantes</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-gray-900 text-white p-6 rounded-xl">
+                            <div class="text-sm text-gray-400 uppercase font-bold">Investimento</div>
+                            <div class="text-4xl font-black my-2">R$ 600,00</div>
+                            <p class="text-xs text-green-400 mb-4">Presencial • Materiais inclusos • 2 a 3 dias • <span class="font-bold">Silhouette + Corte com Máquina</span></p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col justify-between">
+                        <div class="bg-green-50 p-6 rounded-2xl relative">
+                            <i class="fas fa-quote-left text-4xl text-green-200 absolute top-4 left-4"></i>
+                            <p class="text-gray-700 italic text-sm relative z-10 mt-4 mb-6">
+                                "Tenho 45 anos... foi só depois da Capacitação que percebi o quanto ainda havia para aprender. O curso me trouxe direção, clareza e um novo olhar. Hoje ofereço kits de 'pegue e monte'. Recuperei minha confiança."
+                            </p>
+                            <div class="flex items-center gap-4 border-t border-green-100 pt-4">
+                                <img src="https://i.imgur.com/GP6r4hCl.jpg" alt="Sueli Cristina" class="w-14 h-14 img-circle border-2 border-white shadow-sm">
+                                <div>
+                                    <div class="font-bold text-green-900">Sueli Cristina</div>
+                                    <div class="text-xs text-green-700">Aluna - Caso de Sucesso</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="font-bold text-lg mb-4">Fotos da Capacitação</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+                    <img src="https://i.imgur.com/MjZzPuZl.jpg" class="w-full img-rounded-square shadow-sm" alt="Foto Curso 1">
+                    <img src="https://i.imgur.com/axZB3fxl.jpg" class="w-full img-rounded-square shadow-sm" alt="Foto Curso 2">
+                    <img src="https://i.imgur.com/Re7nCMGl.jpg" class="w-full img-rounded-square shadow-sm" alt="Foto Curso 3">
+                    <img src="https://i.imgur.com/QChfloHl.jpg" class="w-full img-rounded-square shadow-sm" alt="Foto Curso 4">
+                </div>
+
+                <div class="text-center">
+                    <h3 class="text-xl font-bold mb-4">🎯 Pronto para Transformar seu Futuro?</h3>
+                    <a href="https://wa.me/5575988194143?text=Olá,%20quero%20saber%20mais%20sobre%20a%20capacitação!" target="_blank" class="btn-whatsapp-standard py-4 px-12 inline-block shadow-lg whitespace-nowrap">
+                        Quero investir em mim
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE NÓS -->
+        <section id="sobre" class="max-w-4xl mx-auto pb-8">
+            <h2 class="text-2xl font-bold text-gray-900 text-center mb-8">Sobre Nós — Alpha Digital</h2>
+
+            <div class="app-card p-6 md:p-10 flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/3 flex flex-col items-center text-center">
+                    <a href="https://www.instagram.com/eualefcristo/" target="_blank">
+                        <img src="https://i.imgur.com/oYtnsPnl.jpg" alt="Alef Cristo" class="w-40 h-40 img-circle mb-4 border-4 border-white shadow-lg hover:opacity-90 transition">
+                    </a>
+                    <p class="text-gray-500 text-sm">Fundada por</p>
+                    <a href="https://www.instagram.com/eualefcristo/" target="_blank" class="text-pink-600 font-bold text-lg hover:underline">Alef Cristo</a>
+                </div>
+                
+                <div class="md:w-2/3 space-y-4 text-gray-600 text-sm leading-relaxed text-left">
+                    <p class="font-medium text-lg text-gray-900 mb-2">A Alpha Digital nasceu com um propósito simples: <strong>aproximar você do que precisa.</strong></p>
+                    
+                    <p>Somos uma empresa local especializada em soluções rápidas, criativas e profissionais para o seu dia a dia, seja você autônomo, empresa, confeiteira, estudante ou morador da cidade.</p>
+                    
+                    <p>Fundada por Alef Cristo, profissional formado em Marketing, com MBA em Desenvolvimento de Startups, experiência em gestão no AppJusto e reconhecido pela ForbesBLK 2023, a Alpha Digital carrega a essência de quem transforma ideias em serviços práticos e acessíveis para a comunidade.</p>
+                    
+                    <p>Desde 2021, construímos uma marca reconhecida pela praticidade, organização e entrega confiável, sempre com foco em facilitar a vida dos nossos clientes.</p>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 p-6 rounded-2xl relative mt-6 border border-gray-100 max-w-2xl mx-auto">
+                <i class="fas fa-quote-left text-4xl text-gray-200 absolute top-4 left-4"></i>
+                <p class="text-gray-700 italic text-lg relative z-10 mt-4 mb-4 text-center">
+                    "Servir bem é mais que entregar um serviço é cuidar do caminho até ele.”
+                </p>
+                <div class="font-bold text-gray-900 text-center">— Alef Cristo</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-16">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
+            <div class="flex flex-col items-start">
+                <div class="flex items-center gap-2 mb-4">
+                    <img src="https://i.imgur.com/m91357xl.png" alt="Alpha Digital" class="h-10 w-10 img-circle bg-white p-1">
+                    <span class="font-black text-xl text-white">Alpha Digital</span>
+                </div>
+                <p class="text-sm max-w-xs">Soluções criativas e serviços ágeis para aproximar você do que precisa.</p>
+            </div>
+            
+            <div class="flex flex-col items-start">
+                <h3 class="font-bold text-white mb-4">Contato</h3>
+                <ul class="space-y-3 text-sm mb-6">
+                    <li><a href="https://wa.me/5575988194143" target="_blank" class="footer-link flex items-center"><i class="fab fa-whatsapp mr-3 text-lg text-green-500"></i>(75) 98819-4143</a></li>
+                    <li class="flex items-start">
+                        <i class="fas fa-map-marker-alt mr-3 text-lg text-blue-500 mt-1 flex-shrink-0"></i>
+                        <a href="https://maps.app.goo.gl/iBaped4qcjs3nnUq5" target="_blank" class="footer-link footer-highlight">Tancredo Neves III, Paulo Afonso-BA</a>
+                    </li>
+                    <li class="flex items-center"><i class="far fa-id-card mr-3 text-lg"></i>CNPJ: 41.323.162/0001-48</li>
+                </ul>
+                <div class="flex gap-2">
+                    <a href="https://www.instagram.com/alphadigitalpa/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 mt-12 pt-8 border-t border-gray-800 text-left">
+            <p class="text-xs font-semibold tracking-widest">© 2025 ALPHA DIGITAL. TODOS OS DIREITOS RESERVADOS.</p>
+        </div>
+    </footer>
+
+    <!-- MENU MOBILE -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 px-6 py-2 pb-safe flex justify-between items-end z-50 shadow-[0_-5px_15px_rgba(0,0,0,0.03)] h-20">
+        <a href="#criativo" class="mobile-nav-link">
+            <i class="fas fa-paint-brush"></i>
+            <span>Criativo</span>
+        </a>
+        <a href="#express" class="mobile-nav-link">
+            <i class="fas fa-bolt"></i>
+            <span>Express</span>
+        </a>
+        <div class="relative w-16">
+            <a href="https://wa.me/5575988194143?text=Olá,%20preciso%20dos%20serviços%20da%20Alpha%20Digital" class="mobile-whatsapp-btn active:scale-95 transition">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+        <a href="#protege" class="mobile-nav-link">
+            <i class="fas fa-shield-alt"></i>
+            <span>Protege</span>
+        </a>
+        <a href="#capacitacao" class="mobile-nav-link">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Curso</span>
+        </a>
+    </nav>
+
+    <script>
+        const sections = document.querySelectorAll("section");
+        const navLinks = document.querySelectorAll(".mobile-nav-link");
+
+        window.addEventListener("scroll", () => {
+            let current = "";
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 150) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href").includes(current)) {
+                    link.classList.add("active");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
